@@ -13,6 +13,10 @@
     <td width="50%" align="center" valign="top"><img src="screenshot.jpg" width="100%" alt="Tall slanted app cards on a dark band under a golden close-up of the sun, Telia TV chosen with a pink outline"><br><b>Home</b></td>
     <td width="50%" align="center" valign="top"><img src="pictures/buttons.jpg" width="100%" alt="The same screen with the App store button at the top right chosen: it is pink and its name is under it"><br><b>Buttons</b></td>
   </tr>
+  <tr>
+    <td width="50%" align="center" valign="top"><img src="pictures/control-center.jpg" width="100%" alt="A dark band along the bottom with the time and two rows of buttons, Wi-Fi chosen in pink"><br><b>Control center</b></td>
+    <td width="50%"></td>
+  </tr>
 </table>
 
 - Tall, slanted app cards in one row
