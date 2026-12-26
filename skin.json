@@ -1,6 +1,6 @@
 {
   "name": "Elgee",
-  "version": "1.0",
+  "version": "1.1",
   "background": {
     "image": "back.jpg"
   },
@@ -9,57 +9,59 @@
     "glass": true
   },
   "animations": {
-    "move": "smooth",
-    "moveSpeed": 1.4,
-    "open": "zoom"
+    "move": "instant"
   },
   "clock": {
-    "x": 60,
-    "y": 56,
-    "size": 50,
-    "weight": 500,
+    "x": 1862,
+    "y": 150,
+    "size": 38,
+    "weight": 700,
     "color": "#ffffff",
+    "align": "right",
     "shadow": "#000000a0"
   },
   "decorations": [
     {
       "text": "{app}",
       "x": 64,
-      "y": 462,
-      "size": 54,
+      "y": 50,
+      "size": 66,
       "weight": 700,
       "color": "#ffffff"
     }
   ],
   "apps": {
     "layout": "row",
-    "x": 60,
-    "y": 560,
-    "width": 224,
+    "x": 0,
+    "y": 712,
+    "width": 184,
     "shape": 0.5,
-    "selected": {},
+    "spread": true,
+    "selected": {
+      "grow": 1.14
+    },
     "overlay": {
       "image": "card.png"
     },
     "selectedOverlay": {
-      "image": "card-on.png",
-      "x": 14,
-      "y": 14
+      "image": "card-on.png"
     },
     "name": {
       "show": "never"
     }
   },
   "settingsButton": {
-    "x": 1466,
-    "y": 50,
-    "size": 84,
+    "x": 1490,
+    "y": 52,
+    "size": 78,
     "gap": 20,
-    "color": "#ffffff",
-    "background": "#1a1408b3",
+    "color": "#3a3a40",
+    "background": "#f2f2f4",
     "selected": {
-      "background": "#d81060",
-      "grow": 1.1
+      "background": "#ffffff",
+      "border": "#d81060",
+      "borderWidth": 9,
+      "grow": 1.08
     },
     "names": {
       "size": 28,
@@ -90,7 +92,7 @@
     "rowHeight": 80,
     "size": 36,
     "color": "#ffffff",
-    "background": "#130e06cc",
+    "background": "#1c1c22d9",
     "title": {
       "x": 80,
       "y": 80,
@@ -114,7 +116,7 @@
     "x": 1260,
     "y": 180,
     "width": 600,
-    "background": "#130e06e6"
+    "background": "#1c1c22e6"
   },
   "sounds": {
     "forward": "forward.wav",
