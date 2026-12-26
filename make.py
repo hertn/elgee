@@ -1,29 +1,27 @@
 """Draws the pictures, makes the sounds and writes skin.json: uv run --no-project --with pillow --with resvg-py --with numpy python make.py"""
 import json, io, wave, numpy as np, resvg_py
-from PIL import Image, ImageEnhance
+from PIL import Image, ImageDraw, ImageEnhance
 def svg(w, h, body): return Image.open(io.BytesIO(bytes(resvg_py.svg_to_bytes(svg_string=f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">{body}</svg>')))).convert('RGBA')
+def write(s): json.dump(s, open('skin.json', 'w'), indent=2)
 
-W, SL, GROW = 184, 20, 1.14   # a card, how far it leans, and how much taller the chosen one is
-H = W * 2
-sun = Image.open('source/sun.jpg').convert('RGB'); s, _ = sun.size; t = int(s * .30)
-q = ImageEnhance.Brightness(ImageEnhance.Contrast(sun.crop((0, t, s, t + s * 9 // 16)).resize((1920, 1080), Image.LANCZOS)).enhance(1.1)).enhance(1.25); q.save('back.jpg', quality=91)
-# Tiles are upright. A shade over two corners makes them lean, and is the edge between two cards
-def lean(w, h, sl, line=''): return svg(w, h, f'<path d="M0 0H{sl}L0 {h}zM{w} 0V{h}H{w-sl}z" fill="#000" fill-opacity=".62"/>{line}')
-lean(W, H, SL).save('card.png')
-w, h, sl = round(W * GROW), round(H * GROW), round(SL * GROW)
-lean(w, h, sl, f'<path d="M{sl+1} 3H{w-4}L{w-sl-1} {h}H4z" fill="none" stroke="#fff" stroke-width="6"/>').save('card-on.png')
-
-json.dump({'name': 'Elgee', 'version': '1.1', 'background': {'image': 'back.jpg'}, 'effects': {'smooth': True, 'glass': True}, 'animations': {'move': 'instant'},
-  'clock': {'x': 1862, 'y': 150, 'size': 38, 'weight': 700, 'color': '#ffffff', 'align': 'right', 'shadow': '#000000a0'},
-  'decorations': [{'text': '{app}', 'x': 64, 'y': 50, 'size': 66, 'weight': 700, 'color': '#ffffff'}],
-  'apps': {'layout': 'row', 'x': 0, 'y': 1080 - H, 'width': W, 'shape': .5, 'spread': True, 'selected': {'grow': GROW}, 'overlay': {'image': 'card.png'}, 'selectedOverlay': {'image': 'card-on.png'}, 'name': {'show': 'never'}},
-  'settingsButton': {'x': 1490, 'y': 52, 'size': 78, 'gap': 20, 'color': '#3a3a40', 'background': '#f2f2f4', 'selected': {'background': '#ffffff', 'border': '#d81060', 'borderWidth': 9, 'grow': 1.08}, 'names': {'size': 28, 'color': '#ffffff'},
+# --- Elgee: slanted cards. The slant is a picture over every card, in the colour of the band behind them ---
+CW, CH, SL, TOP, BAND = 224, 448, 28, 560, '#130e06'
+sun = Image.open('source/sun.jpg').convert('RGB'); s, _ = sun.size; q = sun.crop((0, int(s * .37), s, int(s * .37) + s * 9 // 16)).resize((1920, 1080), Image.LANCZOS); q = ImageEnhance.Contrast(q).enhance(1.1); q = ImageEnhance.Brightness(q).enhance(1.25)
+ImageDraw.Draw(q).rectangle((0, TOP - 18, 1920, TOP + CH + 17), fill=BAND); q.save('back.jpg', quality=90)
+cut = f'<path d="M0 0H{SL}L0 {CH}zM{CW} 0V{CH}H{CW-SL}z" fill="{BAND}"/>'
+svg(CW, CH, cut).save('card.png')
+O = 14   # the outline of the chosen card stands outside it, so it covers no logo
+svg(CW + 2 * O, CH + 2 * O, f'<g transform="translate({O} {O})">{cut}<path d="M{SL-5} -6H{CW+6}L{CW-SL+5} {CH+6}H-6z" fill="none" stroke="#ff2d7a" stroke-width="11"/></g>').save('card-on.png')
+write({'name': 'Elgee', 'version': '1.2', 'background': {'image': 'back.jpg'}, 'effects': {'smooth': True, 'glass': True}, 'animations': {'move': 'smooth', 'moveSpeed': 1.4},
+  'clock': {'x': 60, 'y': 56, 'size': 50, 'weight': 500, 'color': '#ffffff', 'shadow': '#000000a0'},
+  'decorations': [{'text': '{app}', 'x': 64, 'y': 462, 'size': 54, 'weight': 700, 'color': '#ffffff'}],
+  'apps': {'layout': 'row', 'x': 60, 'y': TOP, 'width': CW, 'shape': .5, 'selected': {}, 'overlay': {'image': 'card.png'}, 'selectedOverlay': {'image': 'card-on.png', 'x': O, 'y': O}, 'name': {'show': 'never'}},
+  'settingsButton': {'x': 1466, 'y': 50, 'size': 84, 'gap': 20, 'color': '#ffffff', 'background': '#1a1408b3', 'selected': {'background': '#d81060', 'grow': 1.1}, 'names': {'size': 28, 'color': '#ffffff'},
     'buttons': [{'does': 'inputs', 'image': 'inputs.png'}, {'does': 'store', 'image': 'store.png'}, {'does': 'skins', 'image': 'skins.png'}, {'does': 'settings'}]},
-  'menu': {'x': 1000, 'y': 170, 'width': 860, 'rowHeight': 80, 'size': 36, 'color': '#ffffff', 'background': '#1c1c22d9', 'title': {'x': 80, 'y': 80, 'size': 58, 'weight': 700, 'color': '#ffffff'},
+  'menu': {'x': 1000, 'y': 170, 'width': 860, 'rowHeight': 80, 'size': 36, 'color': '#ffffff', 'background': '#130e06cc', 'title': {'x': 80, 'y': 80, 'size': 58, 'weight': 700, 'color': '#ffffff'},
            'preview': {'x': 80, 'y': 330, 'width': 780, 'border': '#d81060', 'borderWidth': 5}, 'selected': {'color': '#ffffff', 'background': '#d81060'}},
-  'options': {'x': 1260, 'y': 180, 'width': 600, 'background': '#1c1c22e6'},
-  'sounds': {'forward': 'forward.wav', 'back': 'back.wav', 'open': 'open.wav'},
-  'credits': {'Creator': 'hertn', 'Icons and sounds': 'hertn', 'Photo': 'NASA/SDO'}}, open('skin.json', 'w'), indent=2)
+  'options': {'x': 1260, 'y': 180, 'width': 600, 'background': '#130e06e6'}, 'sounds': {'forward': 'forward.wav', 'back': 'back.wav', 'open': 'open.wav'},
+  'credits': {'Creator': 'hertn', 'Icons and sounds': 'hertn', 'Photo': 'NASA/SDO'}})
 
 # --- sounds: a dull little tap with two fading echoes for every move, a soft beep when an app opens ---
 R = 44100
