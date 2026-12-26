@@ -1,0 +1,129 @@
+{
+  "name": "Elgee",
+  "version": "1.0",
+  "background": {
+    "image": "back.jpg"
+  },
+  "effects": {
+    "smooth": true,
+    "glass": true
+  },
+  "animations": {
+    "move": "smooth",
+    "moveSpeed": 1.4,
+    "open": "zoom"
+  },
+  "clock": {
+    "x": 60,
+    "y": 56,
+    "size": 50,
+    "weight": 500,
+    "color": "#ffffff",
+    "shadow": "#000000a0"
+  },
+  "decorations": [
+    {
+      "text": "{app}",
+      "x": 64,
+      "y": 462,
+      "size": 54,
+      "weight": 700,
+      "color": "#ffffff"
+    }
+  ],
+  "apps": {
+    "layout": "row",
+    "x": 60,
+    "y": 560,
+    "width": 224,
+    "shape": 0.5,
+    "selected": {},
+    "overlay": {
+      "image": "card.png"
+    },
+    "selectedOverlay": {
+      "image": "card-on.png",
+      "x": 14,
+      "y": 14
+    },
+    "name": {
+      "show": "never"
+    }
+  },
+  "settingsButton": {
+    "x": 1466,
+    "y": 50,
+    "size": 84,
+    "gap": 20,
+    "color": "#ffffff",
+    "background": "#1a1408b3",
+    "selected": {
+      "background": "#d81060",
+      "grow": 1.1
+    },
+    "names": {
+      "size": 28,
+      "color": "#ffffff"
+    },
+    "buttons": [
+      {
+        "does": "inputs",
+        "image": "inputs.png"
+      },
+      {
+        "does": "store",
+        "image": "store.png"
+      },
+      {
+        "does": "skins",
+        "image": "skins.png"
+      },
+      {
+        "does": "settings"
+      }
+    ]
+  },
+  "menu": {
+    "x": 1000,
+    "y": 170,
+    "width": 860,
+    "rowHeight": 80,
+    "size": 36,
+    "color": "#ffffff",
+    "background": "#130e06cc",
+    "title": {
+      "x": 80,
+      "y": 80,
+      "size": 58,
+      "weight": 700,
+      "color": "#ffffff"
+    },
+    "preview": {
+      "x": 80,
+      "y": 330,
+      "width": 780,
+      "border": "#d81060",
+      "borderWidth": 5
+    },
+    "selected": {
+      "color": "#ffffff",
+      "background": "#d81060"
+    }
+  },
+  "options": {
+    "x": 1260,
+    "y": 180,
+    "width": 600,
+    "background": "#130e06e6"
+  },
+  "sounds": {
+    "forward": "forward.wav",
+    "back": "back.wav",
+    "open": "open.wav"
+  },
+  "credits": {
+    "Creator": "hertn",
+    "Icons and sounds": "hertn",
+    "Photo": "NASA/SDO"
+  }
+}
