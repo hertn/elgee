@@ -12,7 +12,7 @@ cut = f'<path d="M0 0H{SL}L0 {CH}zM{CW} 0V{CH}H{CW-SL}z" fill="{BAND}"/>'
 svg(CW, CH, cut).save('card.png')
 O = 14   # the outline of the chosen card stands outside it, so it covers no logo
 svg(CW + 2 * O, CH + 2 * O, f'<g transform="translate({O} {O})">{cut}<path d="M{SL-5} -6H{CW+6}L{CW-SL+5} {CH+6}H-6z" fill="none" stroke="#ff2d7a" stroke-width="11"/></g>').save('card-on.png')
-write({'name': 'Elgee', 'version': '1.3', 'background': {'image': 'back.jpg'}, 'effects': {'smooth': True, 'glass': True}, 'animations': {'move': 'smooth', 'moveSpeed': 1.4},
+write({'name': 'Elgee', 'version': '1.4', 'background': {'image': 'back.jpg'}, 'effects': {'smooth': True, 'glass': True}, 'animations': {'move': 'smooth', 'moveSpeed': 1.4},
   'clock': {'x': 60, 'y': 56, 'size': 50, 'weight': 500, 'color': '#ffffff', 'shadow': '#000000a0'},
   'decorations': [{'text': '{app}', 'x': 64, 'y': 462, 'size': 54, 'weight': 700, 'color': '#ffffff'}],
   'apps': {'layout': 'row', 'x': 60, 'y': TOP, 'width': CW, 'shape': round(CW / CH, 4), 'selected': {}, 'overlay': {'image': 'card.png'}, 'selectedOverlay': {'image': 'card-on.png', 'x': O, 'y': O}, 'name': {'show': 'never'}},
@@ -21,6 +21,11 @@ write({'name': 'Elgee', 'version': '1.3', 'background': {'image': 'back.jpg'}, '
   'menu': {'x': 1000, 'y': 170, 'width': 860, 'rowHeight': 80, 'size': 36, 'color': '#ffffff', 'background': '#130e06cc', 'title': {'x': 80, 'y': 80, 'size': 58, 'weight': 700, 'color': '#ffffff'},
            'preview': {'x': 80, 'y': 330, 'width': 780, 'border': '#d81060', 'borderWidth': 5}, 'selected': {'color': '#ffffff', 'background': '#d81060'}},
   'options': {'x': 1260, 'y': 180, 'width': 600, 'background': '#130e06e6'}, 'sounds': {'forward': 'forward.wav', 'back': 'back.wav', 'open': 'open.wav'},
+  # the control center: a band along the bottom, like the one with the apps
+  'controlCenter': {'x': 0, 'y': 548, 'width': 1920, 'height': 532, 'background': '#2a1d10', 'backgroundEnd': BAND, 'dim': .35, 'open': 'slide',
+    'clock': {'x': 60, 'y': 578, 'size': 64, 'weight': 700, 'color': '#ffffff'}, 'date': {'x': 300, 'y': 604, 'size': 32, 'color': '#d9cfc4'},
+    'buttons': {'columns': 4, 'x': 60, 'y': 684, 'width': 435, 'height': 124, 'gap': 20, 'size': 29, 'valueSize': 24, 'color': '#ffffff', 'valueColor': '#ffffffb0', 'background': '#ffffff1f', 'iconSize': 42, 'iconX': 28, 'textX': 96, 'selected': {'color': '#ffffff', 'background': '#d81060', 'grow': 1.04}},
+    'note': {'height': 88}},
   'credits': {'Creator': 'hertn', 'Icons and sounds': 'hertn', 'Photo': 'NASA/SDO'}})
 
 # --- sounds: a dull little tap with two fading echoes for every move, a soft beep when an app opens ---

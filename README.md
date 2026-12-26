@@ -18,6 +18,7 @@
 - Tall, slanted app cards in one row
 - Buttons for inputs, the app store, skins and settings
 - A short, dull tap for every move
+- Its own control center: hold Home (needs Skinny Launcher 1.2)
 
 ## Install
 
